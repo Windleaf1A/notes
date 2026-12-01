@@ -2879,5 +2879,161 @@ Now, let $K$ be a $p$-adic field. Then $Gamma_K$ has cohomological dimension $2$
     Also, $H^2 (U,A)^(G slash U)$ is finite, so $H^2 (G,A)$ is finite.
 ]
 
-In fact, the dualizing module of $Gamma_K$ is $I = mu_(oo) = union_n mu_n$, which is isomorphic to $QQ slash ZZ$ as an abelian group.\
+#proposition[
+  $K$: $p$-adic field.\
+  Then the dualizing module of $Gamma_K$ is $I = mu_(oo) = union_n mu_n$, which is canonically isomorphic to $QQ slash ZZ$ as an abelian group.
+]
+#proof[
+  First, $op("cd")(Gamma_K) = 2$. So we have to show that for any finite discrete $Gamma_K$-module $A$, we have a natural isomorphism
+  $
+    H^2 (Gamma_K, A)^(*) tilde.equiv op("Hom")_(Gamma_K) (A, I)
+  $
+  For any open subgroup $U <= Gamma_K$, consider $L = (K^s)^U$, which is also a $p$-adic field.\
+  Consider
+  $
+    op("Hom")_U (mu_n, I) arrow.l.hook op("Hom")_Gamma_K (mu_n, I)
+  $
+  By proposition 4, we have the following commutative diagram
+  $
+    #diagram(
+      $
+        H^2 (U, mu_n)^* edge(->, "r", op("cor")^*) edge("=", "b") & H^2 (Gamma_K, mu_n)^* edge("=", "b")\
+        op("Br")(L)[n]^* edge(->, "r", op("cor")^*) edge("=", "b") & op("Br")(K)[n]^* edge("=", "b")\
+        ((1/n ZZ)/ZZ)^* edge(->, "r", op("id")) & ((1/n ZZ)/ZZ)^*
+      $
+    )
+  $
+  So the above inclusion is indeed an isomorphism.\
+  As
+  $
+    op("Hom")_U (mu_n, I) tilde.equiv (op("Hom")_ZZ (mu_n, I)^U
+  $
+  We know that $Gamma_K$ acts trivially on $op("Hom")_ZZ (mu_n, I)$.\
+  Then we have
+  $
+    op("Hom") (mu_n, I[n]) tilde.equiv op("Hom") (mu_n, I) tilde.equiv ZZ slash n ZZ
+  $
+  with generator $phi_n: mu_n -> (1/n ZZ)/ZZ$ which is compatible with each other.\
+  Taking inductive limit, we get the desired result.
+]
 
+#proposition[
+  $G$: profinite, $op("cd")(G) = n$.\
+  We know that $n <= op("scd")(G) <= n+1$.\
+  Then $op("scd")(G) = n$ iff for any open subgroup $U <= G$,
+  $
+    H^(n+1) (U, ZZ) = 0
+  $
+]
+#proof[
+  - $==>$ is trivial since $op("scd")(U) = op("scd")(G) = n$.
+  - $<==$: Let $M$ be a discrete $G$-module. Then $M = injlim_i M_i$ where each $M_i$ is a finite-type $G$-module.\
+  So reduce to the case that $M$ is finite-type.\
+  Then there is an open normal subgroup $U <= G$ s.t. $U$ acts trivially on $M$.\
+  Then $M$ is a $G slash U$-module.\
+  So we have an exact sequence
+  $
+    #diagram(
+      $
+        0 edge(->) & A edge(->) & ZZ[G slash U]^(r) edge(->) & M edge(->) & 0\
+      $
+    )
+  $
+  Then we have a long exact sequence 
+  $
+    #diagram(
+      $
+        ... edge(->) & H^(n+1)(G, ZZ[G slash U]^(r)) edge(->) & H^(n+1)(G, M) edge(->) & H^(n+2)(G, A) edge(->) & ...
+      $
+    )
+  $
+  But
+  $
+    H^(n+1)(G, ZZ[G slash U]^(r)) tilde.equiv H^(n+1)(U, ZZ)^(r) = 0
+  $
+  by Shapiro's lemma.\
+  $
+    H^(n+2)(G,A) = 0
+  $
+  since $op("scd")(G) <= n+1$.\
+  So 
+  $
+    H^(n+1)(G, M) = 0
+  $
+  which means $op("scd")(G) < n+1$, i.e. $op("scd")(G) = n$.
+]
+
+#theorem[
+  $K$: $p$-adic field.\
+  Then $op("scd")(Gamma_K) = 2$.
+]
+#proof[
+  Only need to show that for any open subgroup $U <= Gamma_K$, we have
+  $
+    H^3 (U, ZZ) = 0
+  $
+  Consider the exact sequence
+  $
+    #diagram(
+      $
+        0 edge(->) & ZZ edge(->) & QQ edge(->) & QQ slash ZZ edge(->) & 0\
+      $
+    )
+  $
+  Then we have an isomorphism
+  $
+    H^3 (U, ZZ) & tilde.equiv H^2 (U, QQ slash ZZ) \
+    & tilde.equiv op("Hom")_U (QQ slash ZZ, mu_oo)^*
+  $
+  Any homomorphism $f: QQ slash ZZ -> mu_oo$ factors through $mu_oo^U$ which is the roots of unity in $L = (K^s)^U$.\
+  Since $L$ is a $p$-adic field, $mu_oo^U$ is finite.\
+  A homomorphism from a divisible group to a finite group is trivial.\
+  So $op("Hom")_U (QQ slash ZZ, mu_oo) = 0$.\
+]
+
+Recall that we defined
+$
+  A' = op("Hom")_ZZ (A, I)
+$
+if $A$ is a finite discrete $G$-module.\
+
+#definition[
+  Let $M$ be a finite discrete $Gamma_k$-module, $k$: field.\
+  Suppose the torsion of $M$ is prime to the characteristic of $k$.\
+  Then we define the Cartier dual of $M$ to be
+  $
+    M^D = op("Hom")_ZZ (M, mu_(oo))
+  $
+]
+
+#example[
+  Let $op("char")(k) = 0$.\
+  Then
+  $
+    (ZZ slash n ZZ)^D = mu_n
+  $
+  $
+    (mu_n)^D = ZZ slash n ZZ
+  $
+  In fact, we have a natural isomorphism
+  $
+    M tilde.equiv (M^D)^D
+  $
+  if $M$ is a finite discrete $Gamma_k$-module with torsion prime to the characteristic of $k$.
+]
+
+#theorem[
+  Suppose $K$ is a $p$-adic field.\
+  For $i = 0,1,2$, we have a perfect pairing
+  $
+    H^i (Gamma_K, M) times H^(2-i) (Gamma_K, M^D) -> H^2 (Gamma_K, mu_(oo)) tilde.equiv QQ slash ZZ
+  $
+  given by the cup product.
+]
+#proof[
+  Since $mu_oo$ is the dualizing module of $Gamma_K$, we have a perfect pairing
+  $
+    H^i (Gamma_K, M) times H^(2-i) (Gamma_K, M^D) -> H^2 (Gamma_K, mu_(oo)) tilde.equiv QQ slash ZZ
+  $
+  for $i=0,2$. (using the fact $(M^D)^D tilde.equiv M$)
+]
